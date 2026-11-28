@@ -550,27 +550,28 @@
         };
 
         function parseTanggal(tglStr) {
-            if (!tglStr) return new Date();
-            let cleanStr = tglStr.replace(/^[^,]+,\s*/, '').trim().replace(/\s+/g, " ");
-            let parts = cleanStr.split(" ");
-            if (parts.length < 3) return new Date();
-            
-            let d = parseInt(parts[0], 10);
-            let bulanStr = parts[1];
-            let y = parseInt(parts[2], 10);
+    if (!tglStr) return new Date();
+    let cleanStr = tglStr.replace(/^[^,]+,\s*/, "").trim().replace(/\s+/g, " ");
+    let parts = cleanStr.split(" ");
+    if (parts.length < 3) return new Date();
 
-            let m = namaBulan.findIndex(b => b.toLowerCase() === bulanStr.toLowerCase());
-            if (m === -1) m = 0;
+    let d = parseInt(parts[0], 10);
+    let bulanStr = parts[1];
+    let y = parseInt(parts[2], 10);
 
-            return new Date(y, m, d, 0, 0, 0, 0);
-        }
+    let m = namaBulan.findIndex((b) => b.toLowerCase() === bulanStr.toLowerCase());
+    if (m === -1) m = 0;
+
+    return new Date(y, m, d, 0, 0, 0, 0);
+}
 
         function formatTanggal(dateObj) {
-            let d = dateObj.getDate();
-            let m = namaBulan[dateObj.getMonth()];
-            let y = dateObj.getFullYear();
-            return `${d} ${m} ${y}`;
-        }
+    let hari = namaHari[dateObj.getDay()];
+    let d = String(dateObj.getDate()).padStart(2, "0");
+    let m = namaBulan[dateObj.getMonth()];
+    let y = dateObj.getFullYear();
+    return `${hari}, ${d} ${m} ${y}`;
+}
 
         function formatTanggalISO(dateObj) {
             const yyyy = dateObj.getFullYear();

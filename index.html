@@ -765,7 +765,7 @@
                                 let jamMulai = dataHariIni.dari || "-";
                                 let jamAkhir = dataHariIni.sampai || "-";
                                 let totalJamStr = dataHariIni.totalJam || "-";
-                                let ket = dataHariIni.keterangan || "";
+                                let ket = dataHariIni.info || "";
 
                                 if (totalJamStr === "-" && jamMulai !== "-" && jamAkhir !== "-") {
                                     totalJamStr = hitungTotalJam(jamMulai, jamAkhir);
@@ -822,7 +822,7 @@
                         let totalJamOvertime = 0;
 
                         arrayDetail.forEach((hari) => {
-                            let ketStr = hari.keterangan || Object.values(hari).join(" ");
+                            let ketStr = hari.info || Object.values(hari).join(" ");
                             const ketLower = ketStr.toLowerCase();
                             if (ketLower.includes("longtrip") || ketLower.includes("jaga malam")) {
                                 countLongtripJagaMalam++;
